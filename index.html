@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adnan Asad — Software Engineer &amp; Applied AI</title>
+<meta name="description" content="Adnan Asad — Software Engineer specializing in QA Automation, Computer Vision, and Brain-Inspired AI research.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12151A;
+    --bg-alt:#181C22;
+    --card:#1D2229;
+    --line:#2A3038;
+    --text:#EDEFF2;
+    --text-dim:#9AA3AD;
+    --text-faint:#5E6670;
+    --cyan:#5EEAD4;     /* AI / silicon */
+    --amber:#F2A65A;    /* brain / biology */
+    --cyan-dim: rgba(94,234,212,0.12);
+    --amber-dim: rgba(242,166,90,0.12);
+    --radius: 10px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    margin:0;
+    letter-spacing:-0.02em;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  ::selection{background:var(--cyan-dim); color:var(--cyan);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- layout helpers ---------- */
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  section{padding:96px 0;}
+  @media (max-width:720px){ section{padding:64px 0;} }
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:24px; height:1px;
+    background:var(--cyan);
+    display:inline-block;
+  }
+
+  .section-title{
+    font-size:clamp(26px,4vw,36px);
+    font-weight:600;
+    margin-bottom:44px;
+    color:var(--text);
+  }
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(18,21,26,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px; margin:0 auto; padding:0 28px;
+    height:64px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:600; font-size:15px;
+    color:var(--text);
+    text-decoration:none;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan); box-shadow:0 0 8px var(--cyan);}
+  nav.links{display:flex; gap:32px;}
+  nav.links a{
+    font-size:13px; text-decoration:none; color:var(--text-dim);
+    font-family:'JetBrains Mono',monospace;
+    transition:color .2s;
+    position:relative;
+  }
+  nav.links a:hover{color:var(--cyan);}
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:6px;
+    text-decoration:none;
+    color:var(--text);
+    transition:border-color .2s, color .2s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{border-color:var(--cyan); color:var(--cyan);}
+  .menu-toggle{display:none; background:none; border:none; color:var(--text); font-size:22px; cursor:pointer;}
+  @media (max-width:760px){
+    nav.links{
+      position:fixed; top:64px; left:0; right:0;
+      background:var(--bg-alt); border-bottom:1px solid var(--line);
+      flex-direction:column; padding:18px 28px; gap:18px;
+      transform:translateY(-140%); transition:transform .25s ease;
+    }
+    nav.links.open{transform:translateY(0);}
+    .menu-toggle{display:block;}
+    .nav-cta{display:none;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:168px 0 96px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(560px 380px at 82% 12%, var(--cyan-dim), transparent 70%),
+      radial-gradient(480px 340px at 10% 90%, var(--amber-dim), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;
+    position:relative;
+  }
+  @media (max-width:820px){ .hero-inner{grid-template-columns:1fr; gap:40px;} }
+
+  .hero h1{
+    font-size:clamp(40px,6vw,64px);
+    font-weight:700;
+    line-height:1.02;
+  }
+  .hero h1 span{color:var(--cyan);}
+  .hero .role{
+    font-family:'JetBrains Mono',monospace;
+    font-size:16px;
+    color:var(--text-dim);
+    margin-top:18px;
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+  }
+  .hero .role .pipe{color:var(--text-faint);}
+  .hero p.lede{
+    margin-top:22px;
+    font-size:17px;
+    color:var(--text-dim);
+    max-width:52ch;
+  }
+  .hero .cta-row{margin-top:34px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    padding:13px 22px;
+    border-radius:7px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s, box-shadow .2s, background .2s, border-color .2s;
+  }
+  .btn-primary{background:var(--cyan); color:#0B1210; font-weight:600;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(94,234,212,0.25);}
+  .btn-ghost{border:1px solid var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--amber); color:var(--amber); transform:translateY(-2px);}
+
+  .hero-photo-wrap{
+    position:relative;
+    justify-self:center;
+  }
+  .hero-photo{
+    width:100%; max-width:340px;
+    aspect-ratio:3/4;
+    border-radius:16px;
+    object-fit:cover;
+    border:1px solid var(--line);
+    filter:saturate(1.02);
+    display:block;
+  }
+  .hero-photo-tag{
+    position:absolute; bottom:-16px; left:-16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--text-dim);
+    box-shadow:0 12px 30px rgba(0,0,0,0.35);
+  }
+  .hero-photo-tag b{color:var(--amber); font-weight:600;}
+
+  .stat-strip{
+    margin-top:64px;
+    display:grid; grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .stat-strip div{
+    padding:22px 18px;
+    border-left:1px solid var(--line);
+  }
+  .stat-strip div:first-child{border-left:none;}
+  .stat-strip .num{font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; color:var(--cyan);}
+  .stat-strip .label{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-faint); margin-top:4px; text-transform:uppercase; letter-spacing:.06em;}
+  @media (max-width:640px){
+    .stat-strip{grid-template-columns:repeat(2,1fr);}
+    .stat-strip div:nth-child(3){border-left:none;}
+  }
+
+  /* ---------- experience ---------- */
+  .timeline{position:relative; padding-left:32px;}
+  .timeline::before{
+    content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(var(--cyan), var(--line) 40%, var(--line));
+  }
+  .tl-item{position:relative; padding-bottom:48px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-dot{
+    position:absolute; left:-32px; top:4px;
+    width:13px; height:13px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--cyan);
+  }
+  .tl-item.past .tl-dot{border-color:var(--text-faint);}
+  .tl-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; justify-content:space-between;}
+  .tl-role{font-size:19px; font-weight:600; font-family:'Space Grotesk',sans-serif;}
+  .tl-date{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text-faint); white-space:nowrap;}
+  .tl-org{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--cyan); margin-top:4px;}
+  .tl-badge{
+    display:inline-block; margin-left:8px;
+    font-family:'JetBrains Mono',monospace; font-size:10px;
+    background:var(--cyan-dim); color:var(--cyan);
+    padding:2px 8px; border-radius:20px; text-transform:uppercase; letter-spacing:.05em;
+  }
+  .tl-desc{color:var(--text-dim); margin-top:12px; font-size:14.5px;}
+  .tl-desc ul{margin:10px 0 0; padding-left:18px;}
+  .tl-desc li{margin-bottom:6px;}
+
+  /* ---------- projects ---------- */
+  .proj-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  @media (max-width:900px){ .proj-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    display:flex; flex-direction:column;
+    transition:border-color .2s, transform .2s;
+  }
+  .proj-card:hover{border-color:var(--cyan); transform:translateY(-3px);}
+  .proj-card .ptag{
+    font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--amber);
+    text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;
+  }
+  .proj-card h3{font-size:17px; font-weight:600; margin-bottom:8px;}
+  .proj-card p{font-size:13.5px; color:var(--text-dim); flex-grow:1;}
+  .proj-stack{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px;}
+  .proj-stack span{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px;
+    color:var(--text-dim); border:1px solid var(--line);
+    padding:3px 8px; border-radius:5px;
+  }
+
+  /* ---------- research ---------- */
+  .research-wrap{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:44px;
+    position:relative;
+    overflow:hidden;
+  }
+  @media (max-width:640px){ .research-wrap{padding:26px;} }
+  .research-top{display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:40px;}
+  @media (max-width:820px){ .research-top{grid-template-columns:1fr;} }
+  .research-top h3{font-size:22px; margin-bottom:14px;}
+  .research-top p{color:var(--text-dim); font-size:14.5px;}
+  .research-questions{list-style:none; margin:18px 0 0; padding:0; display:flex; flex-direction:column; gap:10px;}
+  .research-questions li{
+    font-size:13.5px; color:var(--text-dim);
+    padding-left:20px; position:relative;
+  }
+  .research-questions li::before{
+    content:"?"; position:absolute; left:0; top:0;
+    font-family:'JetBrains Mono',monospace; color:var(--amber); font-size:12px;
+  }
+
+  .memory-block{
+    border-top:1px solid var(--line);
+    padding-top:36px;
+    margin-bottom:36px;
+  }
+  .memory-block h3{font-size:20px; margin-bottom:16px;}
+  .memory-block p{color:var(--text-dim); font-size:14.5px; max-width:74ch; margin-bottom:14px;}
+  .memory-block p:last-child{margin-bottom:0;}
+  .memory-note{
+    font-style:italic;
+    padding:14px 16px;
+    background:var(--amber-dim);
+    border-left:2px solid var(--amber);
+    border-radius:6px;
+    max-width:100% !important;
+  }
+
+  .compare{
+    border-top:1px solid var(--line);
+    padding-top:36px;
+  }
+  .compare-toggle{
+    display:flex; align-items:center; justify-content:center; gap:0;
+    max-width:340px; margin:0 auto 32px;
+    border:1px solid var(--line); border-radius:30px; padding:4px;
+    font-family:'JetBrains Mono',monospace; font-size:12px;
+  }
+  .compare-toggle button{
+    flex:1; background:none; border:none; color:var(--text-dim);
+    padding:9px 12px; border-radius:24px; cursor:pointer; transition:all .25s;
+  }
+  .compare-toggle button.active.ai{background:var(--cyan); color:#0B1210; font-weight:600;}
+  .compare-toggle button.active.brain{background:var(--amber); color:#241505; font-weight:600;}
+
+  .compare-rows{display:flex; flex-direction:column; gap:16px;}
+  .crow{
+    display:grid; grid-template-columns:150px 1fr 60px; gap:14px; align-items:center;
+  }
+  @media (max-width:560px){ .crow{grid-template-columns:110px 1fr 50px; gap:8px;} }
+  .crow .clabel{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text-dim);}
+  .cbar-track{height:8px; background:var(--bg-alt); border-radius:6px; overflow:hidden;}
+  .cbar-fill{height:100%; border-radius:6px; width:0%; transition:width .8s cubic-bezier(.4,0,.2,1), background .3s;}
+  .crow .cval{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-faint); text-align:right;}
+
+  .compare-note{
+    margin-top:28px; padding-top:24px; border-top:1px solid var(--line);
+    font-size:13.5px; color:var(--text-dim); text-align:center;
+  }
+  .compare-note b.ai{color:var(--cyan);}
+  .compare-note b.brain{color:var(--amber);}
+
+  /* ---------- skills ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  @media (max-width:700px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px;}
+  .skill-card h4{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--amber); text-transform:uppercase; letter-spacing:.06em; margin-bottom:14px;}
+  .skill-tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .skill-tags span{
+    font-size:13px; padding:6px 12px; border-radius:6px;
+    background:var(--bg-alt); border:1px solid var(--line); color:var(--text);
+  }
+
+  /* ---------- contact ---------- */
+  .contact-box{
+    background:linear-gradient(135deg, var(--card), var(--bg-alt));
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 44px;
+    text-align:center;
+  }
+  @media (max-width:640px){ .contact-box{padding:36px 22px;} }
+  .contact-box h2{font-size:clamp(26px,4vw,36px); margin-bottom:16px;}
+  .contact-box p{color:var(--text-dim); max-width:48ch; margin:0 auto 32px;}
+  .contact-links{display:flex; flex-wrap:wrap; justify-content:center; gap:14px;}
+  .contact-links a{
+    font-family:'JetBrains Mono',monospace; font-size:13px;
+    border:1px solid var(--line); border-radius:8px; padding:12px 18px;
+    text-decoration:none; color:var(--text); display:flex; align-items:center; gap:8px;
+    transition:border-color .2s, color .2s, transform .2s;
+  }
+  .contact-links a:hover{border-color:var(--cyan); color:var(--cyan); transform:translateY(-2px);}
+
+  footer{
+    padding:32px 0; text-align:center;
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text-faint);
+    border-top:1px solid var(--line);
+  }
+
+  .fade-up{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .fade-up.visible{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo"><span class="dot"></span>adnan asad</a>
+    <nav class="links" id="navLinks">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">Islamabad, Pakistan · Available for opportunities</div>
+        <h1>Adnan Asad<br>builds systems that <span>see</span>, <span>test</span> &amp; <span>reason</span>.</h1>
+        <div class="role">
+          <span>Software Engineer</span><span class="pipe">/</span>
+          <span>QA Automation</span><span class="pipe">/</span>
+          <span>Applied AI</span>
+        </div>
+        <p class="lede">1.5+ years building AI-powered and scalable applications from real-time computer-vision surveillance to enterprise QA automation frameworks. Currently exploring what AI could learn from the human brain's efficiency.</p>
+        <div class="cta-row">
+          <a href="#projects" class="btn btn-primary">View Projects →</a>
+          <a href="#research" class="btn btn-ghost">Brain vs AI Research</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="assets/profile.jpg" alt="Adnan Asad in the mountains">
+        <div class="hero-photo-tag">📍 At mountains <b>·</b> when not shipping code</div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stat-strip">
+        <div><div class="num">1.5+</div><div class="label">Years experience</div></div>
+        <div><div class="num">95%+</div><div class="label">CV detection accuracy</div></div>
+        <div><div class="num">9</div><div class="label">Shipped projects</div></div>
+        <div><div class="num">3</div><div class="label">Orgs worked with</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="eyebrow">Career</div>
+      <h2 class="section-title fade-up">Experience</h2>
+
+      <div class="timeline">
+
+        <div class="tl-item fade-up">
+          <div class="tl-dot"></div>
+          <div class="tl-head">
+            <div class="tl-role">QA Automation Engineer <span class="tl-badge">Current</span></div>
+            <div class="tl-date">04/2026 — Present</div>
+          </div>
+          <div class="tl-org">AIK Digital · Resource Augmentation via InnoviorTech</div>
+          <div class="tl-desc">
+            Working as a QA Automation Engineer embedded at AIK Digital through a resource-augmentation partnership with InnoviorTech, applying automation frameworks and testing discipline to production software.
+            <ul>
+              <li>Building and maintaining automated test suites to validate application functionality and reliability.</li>
+              <li>Applying prior experience in Python-based automation (Appium, Pytest) and API/database-level validation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item past fade-up">
+          <div class="tl-dot"></div>
+          <div class="tl-head">
+            <div class="tl-role">Developer</div>
+            <div class="tl-date">01/2025 — 09/2025</div>
+          </div>
+          <div class="tl-org">BlueFuse Digital Agency · Karachi, Pakistan</div>
+          <div class="tl-desc">
+            <ul>
+              <li><b>HR Services Web App</b> — full HRM system (Django, PostgreSQL, Bitbucket) covering recruitment, attendance, payroll and helpdesk.</li>
+              <li><b>SEAP</b> — Flutter social-networking app integrating WordPress Social-V APIs: login, groups, posting, friend management.</li>
+              <li><b>Video Surveillance System</b> — real-time fire, violence &amp; weapon detection using ResNet-50 and Faster R-CNN at 95%+ accuracy, integrated into a mobile app.</li>
+              <li>Designed the BlueFuse agency website and a fitness site with a custom BMI calculator; managed client relations and Upwork bidding.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item past fade-up">
+          <div class="tl-dot"></div>
+          <div class="tl-head">
+            <div class="tl-role">Infrastructure &amp; Cloud Services Intern</div>
+            <div class="tl-date">08/2023 — 09/2023</div>
+          </div>
+          <div class="tl-org">iEngineering (Private) Limited · Islamabad, Pakistan</div>
+          <div class="tl-desc">
+            <ul>
+              <li>Developed and deployed a university portal on AWS using Django and MSSQL, with automation testing for reliability.</li>
+              <li>Deployed and configured OSTicket on AWS; hands-on with EC2, S3, RDS and IAM.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow">Selected Work</div>
+      <h2 class="section-title fade-up">Projects</h2>
+      <div class="proj-grid">
+
+        <div class="proj-card fade-up">
+          <div class="ptag">QA · FinTech</div>
+          <h3>Tri-Layer QA Automation Framework</h3>
+          <p>End-to-end testing framework for FinTech apps: UI automation with a custom 5-stage XPath fallback, backend API reconciliation, direct DB assertions via pyodbc, and Locust load testing orchestrated through Azure DevOps.</p>
+          <div class="proj-stack"><span>Python</span><span>Appium</span><span>Pytest</span><span>Azure DevOps</span></div>
+        </div>
+
+        <div class="proj-card fade-up">
+          <div class="ptag">Computer Vision</div>
+          <h3>Video Surveillance System</h3>
+          <p>Real-time surveillance system using ResNet-50 and Faster R-CNN to detect fire, violence and weapons at 95%+ accuracy, integrated with a companion mobile app.</p>
+          <div class="proj-stack"><span>Python</span><span>TensorFlow</span><span>Scikit-learn</span></div>
+        </div>
+
+        <div class="proj-card fade-up">
+          <div class="ptag">Trading · Automation</div>
+          <h3>Python Algorithmic Trading System</h3>
+          <p>Rule-based automated trading engine using multi-timeframe analysis, market-structure detection and dynamic risk management for structured execution across Forex and Crypto.</p>
+          <div class="proj-stack"><span>Python</span><span>Risk Modeling</span></div>
+        </div>
+
+        <div class="proj-card fade-up">
+          <div class="ptag">Automation</div>
+          <h3>n8n Workflow Integration Engine</h3>
+          <p>Automated data-processing workflows connecting diverse services via API integrations cutting manual data entry and streamlining cross-platform communication.</p>
+          <div class="proj-stack"><span>n8n</span><span>APIs</span></div>
+        </div>
+
+        <div class="proj-card fade-up">
+          <div class="ptag">Computer Vision</div>
+          <h3>Face Detection Attendance System</h3>
+          <p>Facial-recognition application that automates attendance-taking with improved accuracy and efficiency over manual processes.</p>
+          <div class="proj-stack"><span>Python</span><span>OpenCV</span></div>
+        </div>
+
+        <div class="proj-card fade-up">
+          <div class="ptag">Full-Stack</div>
+          <h3>Hotel Management System</h3>
+          <p>Room reservations, billing and guest management system built to streamline day-to-day hotel operations.</p>
+          <div class="proj-stack"><span>Java</span><span>MSSQL</span></div>
+        </div>
+
+        <div class="proj-card fade-up">
+          <div class="ptag">Systems</div>
+          <h3>Exam Seating Arrangement System</h3>
+          <p>Application that automates and optimizes exam seating layouts to prevent adjacency conflicts and simplify invigilation.</p>
+          <div class="proj-stack"><span>Java</span><span>SQLite</span></div>
+        </div>
+
+        <div class="proj-card fade-up">
+          <div class="ptag">Education</div>
+          <h3>School Management System</h3>
+          <p>Python-based system to manage student data, grades and reports for administrative staff.</p>
+          <div class="proj-stack"><span>Python</span></div>
+        </div>
+
+        <div class="proj-card fade-up">
+          <div class="ptag">Low-Level</div>
+          <h3>Scientific Calculator</h3>
+          <p>A scientific calculator programmed directly in Assembly language, handling core mathematical operations.</p>
+          <div class="proj-stack"><span>Assembly</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="wrap">
+      <div class="eyebrow">Research Interest</div>
+      <h2 class="section-title fade-up">Brain-Inspired AI &amp; Neuromorphic Computing</h2>
+
+      <div class="research-wrap fade-up">
+        <div class="research-top">
+          <div>
+            <h3>Why this fascinates me</h3>
+            <p>Modern AI models show extraordinary reasoning and pattern-recognition ability, but at real computational cost. The human brain performs perception, memory formation and decision-making on roughly 20 watts, about as much as a dim light bulb. That gap between silicon and biology is what pulled me toward brain-computer interfaces and neuromorphic computing.</p>
+            <p style="margin-top:14px;">My long-term interest is contributing to technology that lets biological and artificial intelligence work together, learning from the brain's organizational principles to build AI that is faster to adapt and far cheaper to run.</p>
+          </div>
+          <div>
+            <h3>Open questions I'm exploring</h3>
+            <ul class="research-questions">
+              <li>How can AI architectures learn from the computational principles of biological neural systems?</li>
+              <li>Can future intelligent systems become significantly more efficient by borrowing brain-inspired mechanisms?</li>
+              <li>How can brain-computer interfaces and neuromorphic computing bridge biological and artificial intelligence?</li>
+              <li>Can a cognitive system combine the adaptability of the human brain with the raw compute of modern AI models?</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="memory-block">
+          <h3>How the brain actually stores a memory</h3>
+          <p>The brain runs on <b class="brain">electrochemical</b> signaling: an electrical action potential travels down a neuron's axon, and when it reaches a synapse, that electrical pulse triggers the release of chemical neurotransmitters onto the next neuron. In other words, <b class="brain">electrical activity controls the chemical signaling</b> that lets one neuron talk to another.</p>
+          <p>Memory itself lives in the strength of the synaptic connections that this signaling builds between neurons, not in a single storage chip. Repeated electrochemical activity across a circuit strengthens those connections. A process called <em>long-term potentiation</em>, which is the leading biological explanation for how a memory gets <b class="brain">stored</b>. Reactivating that same pattern of connections is how a memory gets <b class="brain">retrieved</b>, and weakening or pruning those connections over time (<em>long-term depression</em>) is how the brain effectively <b class="brain">deletes</b> or forgets one.</p>
+          <p class="memory-note">This is one of the biological principles I find most compelling for neuromorphic computing: a memory system defined by adjustable connection strength rather than fixed address-based storage and controlled by the interplay of electrical and chemical signals rather than voltage alone.</p>
+        </div>
+
+        <div class="compare">
+          <div class="compare-toggle" role="tablist" aria-label="Compare AI model and human brain">
+            <button class="active ai" id="btnAI" onclick="setMode('ai')">⚡ AI Model</button>
+            <button class="brain" id="btnBrain" onclick="setMode('brain')">🧠 Human Brain</button>
+          </div>
+
+          <div class="compare-rows" id="compareRows">
+            <!-- filled by JS -->
+          </div>
+
+          <div class="compare-note">
+            <span id="noteText"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="eyebrow">Toolbox</div>
+      <h2 class="section-title fade-up">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card fade-up">
+          <h4>Languages</h4>
+          <div class="skill-tags"><span>Python</span><span>Java</span><span>SQL</span></div>
+        </div>
+        <div class="skill-card fade-up">
+          <h4>AI / Machine Learning</h4>
+          <div class="skill-tags"><span>Deep Learning</span><span>TensorFlow</span><span>Scikit-learn</span><span>Computer Vision</span><span>ResNet-50</span><span>Faster R-CNN</span></div>
+        </div>
+        <div class="skill-card fade-up">
+          <h4>QA &amp; Automation</h4>
+          <div class="skill-tags"><span>Appium</span><span>Pytest</span><span>Automation Testing (QA)</span><span>Locust</span><span>n8n Automation</span></div>
+        </div>
+        <div class="skill-card fade-up">
+          <h4>Backend &amp; Cloud</h4>
+          <div class="skill-tags"><span>Django</span><span>PostgreSQL</span><span>MS SQL</span><span>AWS (EC2, S3, RDS, IAM)</span><span>Web Hosting</span></div>
+        </div>
+        <div class="skill-card fade-up">
+          <h4>Engineering Practice</h4>
+          <div class="skill-tags"><span>OOP</span><span>Software Architecture Design</span><span>Database Development</span><span>Azure DevOps</span></div>
+        </div>
+        <div class="skill-card fade-up">
+          <h4>Tools</h4>
+          <div class="skill-tags"><span>Git / GitHub</span><span>Bitbucket</span><span>Jira</span><span>PyCharm</span><span>WebStorm</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box fade-up">
+        <h2>Let's build something reliable.</h2>
+        <p>Open to QA automation, applied AI, and brain-computer-interface / neuromorphic-computing research opportunities.</p>
+        <div class="contact-links">
+          <a href="mailto:adnanasad2001@gmail.com">✉ adnanasad2001@gmail.com</a>
+          <a href="tel:+923362227509">☎ +92 336 2227509</a>
+          <a href="https://www.linkedin.com/in/adnan-asad-64939a202" target="_blank" rel="noopener">in LinkedIn</a>
+          <a href="https://github.com/AdnanAsad2001" target="_blank" rel="noopener">⌥ GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Adnan Asad.</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // fade-up reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ---- Brain vs AI comparison data (from research notes) ----
+  const metrics = [
+    { label: 'Power draw',      ai: 92, brain: 8,  aiVal: '100s W – MW',      brainVal: '~20 W' },
+    { label: 'Op. voltage',     ai: 70, brain: 5,  aiVal: '0.7–1.5 V',        brainVal: '~70–100 mV' },
+    { label: 'Signal speed',    ai: 95, brain: 20, aiVal: 'nanoseconds',      brainVal: 'milliseconds' },
+    { label: 'Parallel units',  ai: 55, brain: 98, aiVal: '10³–10⁶ cores',    brainVal: '~86B neurons' },
+    { label: 'Training time',   ai: 30, brain: 90, aiVal: 'days–months',      brainVal: 'years' },
+    { label: 'Energy efficiency', ai: 15, brain: 95, aiVal: 'low',            brainVal: 'very high' },
+  ];
+
+  const rowsEl = document.getElementById('compareRows');
+  function render(){
+    rowsEl.innerHTML = metrics.map(m => `
+      <div class="crow">
+        <div class="clabel">${m.label}</div>
+        <div class="cbar-track"><div class="cbar-fill" data-ai="${m.ai}" data-brain="${m.brain}"></div></div>
+        <div class="cval" data-aival="${m.aiVal}" data-brainval="${m.brainVal}"></div>
+      </div>
+    `).join('');
+  }
+  render();
+
+  function setMode(mode){
+    document.getElementById('btnAI').classList.toggle('active', mode==='ai');
+    document.getElementById('btnBrain').classList.toggle('active', mode==='brain');
+    const color = mode==='ai' ? 'var(--cyan)' : 'var(--amber)';
+    document.querySelectorAll('.cbar-fill').forEach(el => {
+      const val = mode==='ai' ? el.dataset.ai : el.dataset.brain;
+      el.style.background = color;
+      requestAnimationFrame(()=>{ el.style.width = val + '%'; });
+    });
+    document.querySelectorAll('.cval').forEach(el => {
+      el.textContent = mode==='ai' ? el.dataset.aival : el.dataset.brainval;
+    });
+    const note = document.getElementById('noteText');
+    note.innerHTML = mode==='ai'
+      ? 'AI hardware is a <b class="ai">Formula 1 car</b>: blazing fast per-operation, but power-hungry and specialized.'
+      : 'The brain is a highly efficient <b class="brain">all-terrain vehicle</b>: slower per raw calculation, but adaptable, self-learning, and remarkably energy-efficient.';
+  }
+  setMode('ai');
+</script>
+
+</body>
+</html>
